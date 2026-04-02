@@ -1,0 +1,367 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: #1a1a2e;
+  border-radius: 8px;
+  border: 1px solid #3d3d5c;
+}
+
+.quick-action-btn {
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1px solid #3d3d5c;
+  background: #252542;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-action-btn:hover {
+  background: #3d3d5c;
+  transform: translateY(-2px);
+}
+
+.quick-action-btn.mode-switch.active {
+  background: #ff4757;
+  border-color: #ff4757;
+  animation: pulse 2s infinite;
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  flex: 1;
+}
+
+.robot-status-card,
+.sensor-viz-card,
+.test-summary-card,
+.alert-card {
+  background: #252542;
+  border: 1px solid #3d3d5c;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 12px 16px;
+  background: #16213e;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #3d3d5c;
+}
+
+.robot-3d-preview {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a2e;
+}
+
+.placeholder-3d {
+  text-align: center;
+  color: #888;
+}
+
+.robot-model {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.placeholder-3d p {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.placeholder-3d small {
+  font-size: 11px;
+  color: #666;
+}
+
+.battery-section {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.battery-ring {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.battery-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+.battery-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  font-weight: 600;
+  color: #52c41a;
+}
+
+.battery-label {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #888;
+}
+
+.pose-info {
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pose-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.pose-row .label {
+  color: #888;
+}
+
+.pose-row .value {
+  color: #ffffff;
+  font-family: monospace;
+}
+
+.task-status {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.status-badge.ready {
+  background: rgba(82, 196, 26, 0.2);
+  color: #52c41a;
+}
+
+.task-name {
+  font-size: 13px;
+  color: #888;
+}
+
+/* 传感器可视化 */
+.map-viz-area {
+  height: 350px;
+  background: #1a1a2e;
+  position: relative;
+  overflow: hidden;
+}
+
+.placeholder-map {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.grid-map {
+  display: grid;
+  grid-template-columns: repeat(30, 1fr);
+  gap: 1px;
+  padding: 10px;
+}
+
+.map-row {
+  display: contents;
+}
+
+.grid-cell {
+  aspect-ratio: 1;
+  background: #252542;
+  border-radius: 1px;
+}
+
+.grid-cell.occupied {
+  background: #4d4d7c;
+}
+
+.robot-position {
+  position: absolute;
+  top: 150px;
+  left: 50px;
+}
+
+.robot-arrow {
+  font-size: 24px;
+  color: #00d4ff;
+  transform: rotate(-90deg);
+}
+
+.path-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.threat-marker {
+  position: absolute;
+  font-size: 20px;
+  animation: shake 1s infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.map-legend {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #888;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend-color.robot {
+  background: #00d4ff;
+}
+
+.legend-color.path {
+  background: #52c41a;
+}
+
+.legend-color.threat {
+  background: #ff4757;
+}
+
+/* 底部区域 */
+.bottom-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.test-table {
+  padding: 12px 16px;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 8px 0;
+  font-size: 12px;
+  color: #888;
+  border-bottom: 1px solid #3d3d5c;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 10px 0;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(61, 61, 92, 0.3);
+}
+
+.alert-list {
+  padding: 12px 16px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(61, 61, 92, 0.3);
+  font-size: 13px;
+}
+
+.alert-item:last-child {
+  border-bottom: none;
+}
+
+.alert-icon {
+  font-size: 16px;
+}
+
+.alert-text {
+  flex: 1;
+  color: #ffffff;
+}
+
+.alert-time {
+  color: #666;
+  font-size: 11px;
+}
+
+.alert-item.warning .alert-icon {
+  color: #faad14;
+}
+
+.alert-item.error .alert-icon {
+  color: #ff4757;
+}
+
+.alert-item.success .alert-icon {
+  color: #52c41a;
+}
+
+/* 主控制按钮 */
+.main-controls {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 20px;
+}
+
+.control-btn.large {
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.control-btn.primary {
+  background: #00d4ff;
+  border-color: #00d4ff;
+  color: #000;
+}
+
+.control-btn.danger {
+  background: #ff4757;
+  border-color: #ff4757;
+}
