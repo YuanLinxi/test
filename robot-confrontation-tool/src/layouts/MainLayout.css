@@ -1,0 +1,344 @@
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #0f0f1a;
+}
+
+/* 对抗模式 */
+.main-layout.confrontation-mode .top-bar {
+  border-bottom: 2px solid #ff4757;
+}
+
+.main-layout.confrontation-mode .mode-toggle.active {
+  background: #ff4757;
+  border-color: #ff4757;
+}
+
+/* 顶部栏 */
+.top-bar {
+  height: 48px;
+  background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #3d3d5c;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 24px;
+  color: #00d4ff;
+}
+
+.logo-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.status-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #666;
+}
+
+.status-dot.connected {
+  background: #52c41a;
+  box-shadow: 0 0 6px #52c41a;
+}
+
+.mode-toggle {
+  padding: 6px 16px;
+  border-radius: 4px;
+  border: 1px solid #3d3d5c;
+  background: transparent;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.mode-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mode-toggle.active {
+  background: #ff4757;
+  border-color: #ff4757;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 71, 87, 0);
+  }
+}
+
+.settings-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  border: 1px solid #3d3d5c;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 主内容区域 */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 左侧导航 */
+.left-sidebar {
+  width: 200px;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  border-right: 1px solid #3d3d5c;
+  overflow-y: auto;
+}
+
+.sidebar-nav {
+  padding: 10px 0;
+}
+
+.menu-item-wrapper {
+  margin-bottom: 2px;
+}
+
+.menu-item {
+  height: 48px;
+  display: flex;
+  align-items: central;
+  padding: 0 16px;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-item.active {
+  background: rgba(0, 212, 255, 0.1);
+  border-left-color: #00d4ff;
+}
+
+.menu-icon {
+  font-size: 18px;
+  color: #ffffff;
+  width: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.menu-label {
+  flex: 1;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.menu-arrow {
+  font-size: 12px;
+  color: #888;
+}
+
+.submenu {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 5px 0;
+}
+
+.submenu-item {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding-left: 46px;
+  font-size: 13px;
+  color: #cccccc;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.submenu-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.submenu-item.active {
+  color: #00d4ff;
+  background: rgba(0, 212, 255, 0.05);
+}
+
+/* 中央内容区 */
+.central-content {
+  flex: 1;
+  overflow: auto;
+  background: #0f0f1a;
+  padding: 20px;
+}
+
+/* 右侧面板 */
+.right-panel {
+  width: 280px;
+  background: #1a1a2e;
+  border-left: 1px solid #3d3d5c;
+  overflow-y: auto;
+}
+
+.panel-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 1px solid #3d3d5c;
+  background: #16213e;
+}
+
+.panel-content {
+  padding: 16px;
+}
+
+.status-item {
+  margin-bottom: 12px;
+}
+
+.status-item .label {
+  font-size: 13px;
+  color: #888;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.status-item .value {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.pose-value {
+  font-size: 12px;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.status-divider {
+  height: 1px;
+  background: #3d3d5c;
+  margin: 12px 0;
+}
+
+/* 底部控制栏 */
+.bottom-bar {
+  height: 56px;
+  background: #1a1a2e;
+  border-top: 1px solid #3d3d5c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.status-area {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: #888;
+}
+
+.control-area {
+  display: flex;
+  gap: 10px;
+}
+
+.control-btn {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 4px;
+  border: 1px solid #3d3d5c;
+  background: #252542;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.control-btn:hover {
+  background: #3d3d5c;
+}
+
+.control-btn.primary {
+  background: #00d4ff;
+  border-color: #00d4ff;
+  color: #000;
+}
+
+.control-btn.primary:hover {
+  background: #00b8e6;
+}
+
+.quick-area {
+  display: flex;
+  gap: 10px;
+}
+
+.quick-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 4px;
+  border: 1px solid #3d3d5c;
+  background: #252542;
+  color: #ffffff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quick-btn:hover {
+  background: #3d3d5c;
+}
+
+.quick-btn.danger {
+  background: #ff4757;
+  border-color: #ff4757;
+}
+
+.quick-btn.danger:hover {
+  background: #ff6b7a;
+}
